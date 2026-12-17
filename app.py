@@ -22,7 +22,23 @@ from PIL import Image, ImageOps
 warnings.filterwarnings("ignore")
 
 # ---------------------------------------------------------------- 설정
-MODEL_PATH = Path(__file__).parent / "model" / "dog.pkcls"
+def find_model_path() -> Path:
+    """저장소 안 어디에 올렸든 .pkcls 모델 파일을 자동으로 찾는다."""
+    base = Path(__file__).parent
+    preferred = base / "model" / "dog.pkcls"
+    if preferred.exists():
+        return preferred
+    found = sorted(base.rglob("*.pkcls"))
+    if found:
+        return found[0]
+    st.error(
+        "모델 파일(.pkcls)을 찾을 수 없습니다. GitHub 저장소에 `dog.pkcls` 파일이 "
+        "올라가 있는지 확인해 주세요."
+    )
+    st.stop()
+
+
+MODEL_PATH = find_model_path()
 
 # Orange 'Image Embedding' 위젯에서 선택했던 임베더와 반드시 같아야 합니다.
 # (입력값이 2048개면 inception-v3 가 기본값입니다.)
