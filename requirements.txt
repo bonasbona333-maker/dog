@@ -1,0 +1,7 @@
+streamlit>=1.40
+orange3>=3.38
+scikit-learn==1.7.2
+numpy
+pandas
+requests
+Pillow
